@@ -19,16 +19,17 @@ NSString *reuseIdentifier = @"TestTableViewController";
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.dataList = [[NSMutableArray alloc]init];
-    for(int i =0;i<300;i++)
+    for(int i =0;i<10;i++)
     {
         [self.dataList addObject:[NSString stringWithFormat:@"%d",i]];
     }
 
-    [self.tableView registerClass:[TestCustomTableViewCell class] forCellReuseIdentifier:reuseIdentifier];
+    [self.tableView registerClass:[UITableViewCell class] forCellReuseIdentifier:reuseIdentifier];
     [self.tableView reloadData];
     
     NSDictionary *dic =   @{@"token":@"test",@"expires_in":@"uid"};
-    [self  setIconImageUrl:dic];
+//    [self  setIconImageUrl:dic];
+    [self setEditing:YES animated:YES];
     
 }
 
@@ -46,28 +47,34 @@ NSString *reuseIdentifier = @"TestTableViewController";
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
 
-    return 200;
+    return 10;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    TestCustomTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:reuseIdentifier forIndexPath:indexPath];
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:reuseIdentifier forIndexPath:indexPath];
+    cell.contentView.backgroundColor = [UIColor yellowColor];
     if (cell)
     {
         NSLog(@"cell is %@",cell);
-        cell.textLabel.text=[NSString stringWithFormat:@"%@",self.dataList[indexPath.row]];
-        [cell updateCellAtIndex:indexPath.row];
+//        cell.textLabel.text=[NSString stringWithFormat:@"%@",self.dataList[indexPath.row]];
+//        [cell updateCellAtIndex:indexPath.row];
     }
     return cell;
 }
 
+-(UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    return UITableViewCellEditingStyleDelete | UITableViewCellEditingStyleInsert;
+}
+
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    return 15;
+    return 50;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
 {
-    return 50;
+    return 10;
 }
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
 {

@@ -68,17 +68,17 @@ typedef struct {
         NSString *binaryImages = [NSString stringWithFormat:@"BinaryImages = \"%@\"", [self binaryImages]];
         NSLog(@"%@", binaryImages);
         NSString *reason = [NSString stringWithFormat:@"zombie (%@) call (%@)", className, selectorName];
-//        [EHLog reportZombieCrashInfoWithName:@"zombie crash" reason:reason?:@"crash" dict:@{@"zombieInfo":zombieInfo?:@"", @"binaryImages":binaryImages?:@""}];
+        [Bugly reportExceptionWithCategory:3 name:@"zombie crash" reason:reason?:@"crash" callStack:[NSThread callStackSymbols] extraInfo:@{@"zombieInfo":zombieInfo?:@"", @"binaryImages":binaryImages?:@""} terminateApp:NO];
         //extraInfo有长度限制
-        [Bugly reportExceptionWithCategory:3 name:@"zombie crash MyObject" reason:reason?:@"unknow reason" callStack:[NSThread callStackSymbols] extraInfo:@{@"zombieInfo":zombieInfo?:@"", @"binaryImages":@""} terminateApp:NO];
+//        [Bugly reportExceptionWithCategory:3 name:@"zombie crash extraInfo" reason:reason?:@"unknow reason" callStack:[NSThread callStackSymbols] extraInfo:@{@"zombieInfo":zombieInfo?:@"", @"binaryImages":@""} terminateApp:NO];
         
-//            [Bugly reportExceptionWithCategory:3 name:@"zombie crash MyObject" reason:@"unknow reason" callStack:[NSThread callStackSymbols] extraInfo:@{@"zombieInfo":@"", @"binaryImages":@""} terminateApp:NO];
+//        [Bugly reportExceptionWithCategory:3 name:@"zombie crash MyObject" reason:@"unknow reason" callStack:[NSThread callStackSymbols] extraInfo:@{@"zombieInfo":@"", @"binaryImages":@""} terminateApp:NO];
 //
 //    [Bugly reportExceptionWithCategory:3 name:@"zombie crash single" reason:@"unknow reason" callStack:[NSThread callStackSymbols] extraInfo:@{@"zombieInfo":@"", @"binaryImages":@""} terminateApp:NO];
         
     };
-    [DDZombieMonitor sharedInstance].handle = zombieHandle;
-    [[DDZombieMonitor sharedInstance] startMonitor];
+//    [DDZombieMonitor sharedInstance].handle = zombieHandle;
+//    [[DDZombieMonitor sharedInstance] startMonitor];
     
     MyObject *object = [[MyObject alloc] init];
     self.object = object;

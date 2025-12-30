@@ -25,8 +25,17 @@ class CoverViewController: UIViewController,UITableViewDataSource,UITableViewDel
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let clsName = Bundle.main.infoDictionary!["CFBundleExecutable"] as? String
         let className:String = self.classNames[indexPath.row]
-//        let vcView = NSClassFromString(clsName! + "." + className) as! UIViewController.Type;
-        let vcView = NSClassFromString(className) as! UIViewController.Type;
+        let currentType:String = self.types[indexPath.row]
+        var vcView:UIViewController.Type
+        if(!currentType.isEmpty&&(currentType == "swift"))
+        {
+            vcView = NSClassFromString(clsName! + "." + className) as! UIViewController.Type;
+        }
+        else
+        {
+            vcView = NSClassFromString(className) as! UIViewController.Type;
+        }
+        
         let ctrl = vcView.init();
         ctrl.title = titles[indexPath.row];
         self.navigationController?.pushViewController(ctrl ,animated:true)
@@ -36,6 +45,7 @@ class CoverViewController: UIViewController,UITableViewDataSource,UITableViewDel
     var tableView: UITableView!
     var titles = [String]()
     var classNames = [String]()
+    var types = [String]()
     
     
     override func viewDidLoad() {
@@ -77,6 +87,10 @@ class CoverViewController: UIViewController,UITableViewDataSource,UITableViewDel
         self.addCell(title: "多次push测试", classname: "TestPushViewController")
         self.addCell(title: "crash测试", classname: "TestCrashViewController")
         self.addCell(title: "SDCycleScrollView测试", classname: "TestSDCycleScrollViewVC")
+        self.addCell(title: "MemoryGraph测试", classname: "TestMemoryGraphViewController")
+        self.addCell(title: "swift MemoryGraph测试", classname: "TestMemoryGraphVC", type:"swift")
+        self.addCell(title: "动态布局测试", classname: "TestLinearLayoutVC")
+        self.addCell(title: "录音测试", classname: "HYXiaoLiRobotSmartTalkVC")
         
         
         
@@ -90,10 +104,19 @@ class CoverViewController: UIViewController,UITableViewDataSource,UITableViewDel
         
     }
     
-    func addCell(title:String,classname:String)->Void
+    func addCell(title:String,classname:String,type:String...)->Void
     {
         self.titles.append(title)
         self.classNames.append(classname)
+        if(!type.isEmpty)
+        {
+            self.types.append(type[0])
+        }
+        else
+        {
+            self.types.append("")
+        }
+       
         
     
     }

@@ -48,7 +48,7 @@
             self.cycleScrollView.infiniteLoop = YES;
             id pageControl = [_cycleScrollView valueForKey:@"_pageControl"];
             if ([pageControl isKindOfClass:[TAPageControl class]]) {
-                ((TAPageControl *)pageControl).spacingBetweenDots = 1.0;
+                ((TAPageControl *)pageControl).spacingBetweenDots = 3.0;
             }
         }
     }
@@ -107,7 +107,8 @@
         _cycleScrollView.pageDotImage = [UIImage imageNamed:@"img_轮播锚点-normal"];
         _cycleScrollView.currentPageDotImage = [UIImage imageNamed:@"img_轮播锚点-select"];
         _cycleScrollView.autoScrollTimeInterval = 6;
-        _cycleScrollView.pageControlDotSize = CGSizeMake(9, 4);
+        _cycleScrollView.pageControlDotSize = CGSizeMake(4, 4);
+        _cycleScrollView.currentDotSize = CGSizeMake(9, 4);
         _cycleScrollView.layer.cornerRadius = 8.0;
         _cycleScrollView.layer.masksToBounds = YES;
     }
