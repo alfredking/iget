@@ -34,7 +34,7 @@
   //只想要播放:AVAudioSessionCategoryPlayback
   //只想要录音:AVAudioSessionCategoryRecord
   //想要"播放和录音"同时进行 必须设置为:AVAudioSessionCategoryMultiRoute 而不是AVAudioSessionCategoryPlayAndRecord(设置这个不好使)
-  BOOL ret = [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayAndRecord withOptions:AVAudioSessionCategoryOptionDefaultToSpeaker error:&error];
+  BOOL ret = [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayAndRecord withOptions:AVAudioSessionCategoryOptionAllowAirPlay error:&error];
   if (!ret) {
     NSLog(@"设置声音环境失败");
     return;
@@ -89,7 +89,7 @@
     AudioQueueNewOutput(&_audioDescription, AudioPlayerAQInputCallback, (__bridge void * _Nullable)(self), nil, 0, 0, &audioQueue);
 
     // 设置音量
-    AudioQueueSetParameter(audioQueue, kAudioQueueParam_Volume, 4.0);
+    AudioQueueSetParameter(audioQueue, kAudioQueueParam_Volume, 60.0);
 
     // 初始化需要的缓冲区
     for (int i = 0; i < QUEUE_BUFFER_SIZE; i++) {

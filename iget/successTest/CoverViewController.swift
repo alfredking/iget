@@ -91,6 +91,8 @@ class CoverViewController: UIViewController,UITableViewDataSource,UITableViewDel
         self.addCell(title: "swift MemoryGraph测试", classname: "TestMemoryGraphVC", type:"swift")
         self.addCell(title: "动态布局测试", classname: "TestLinearLayoutVC")
         self.addCell(title: "录音测试", classname: "HYXiaoLiRobotSmartTalkVC")
+        self.addCell(title: "swift学习", classname: "SwiftUIView", type:"swift")
+        
         
         
         
